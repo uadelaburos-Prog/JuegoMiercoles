@@ -18,6 +18,14 @@ public class WeaponHolder : MonoBehaviour
     public WeaponData GetData(int i) { return loadout[i]; }
     public int GetAmmo(int i) { return ammo[i]; }
 
+    public bool IsReloading { get; set; }
+
+    public void Refill(int i)
+    {
+        ammo[i] = loadout[i].maxAmmo;
+        if(i == current) RefreshHUD();
+    }
+
     public bool HasAnyAmmo
     {
         get
@@ -75,7 +83,7 @@ public class WeaponHolder : MonoBehaviour
     private void TryFire()
     {
         WeaponData w = loadout[current];
-        if (ammo[current] <= 0 || Time.time < nextFireTime[current]) return;
+        if (IsReloading ||ammo[current] <= 0 || Time.time < nextFireTime[current]) return;
 
         ammo[current]--;
         nextFireTime[current] = Time.time + w.cooldown;

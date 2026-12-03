@@ -23,8 +23,6 @@ public class PlayerController : MonoBehaviour
     {
         if (Time.timeScale == 0f) return;
 
-        input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
-
         // El sprite debe mirar hacia la derecha (eje X) para que la rotacion coincida con el mouse
         Vector3 mouse = cam.ScreenToWorldPoint(Input.mousePosition);
         Vector2 aim = (Vector2)mouse - (Vector2)transform.position;
@@ -40,6 +38,10 @@ public class PlayerController : MonoBehaviour
             pendingNudge = Vector2.zero;
             return;
         }
+
+        if (Time.timeScale == 0f) return;
+
+        input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
 
         rb.MovePosition(rb.position + input * moveSpeed * Time.fixedDeltaTime + pendingNudge);
         pendingNudge = Vector2.zero;
