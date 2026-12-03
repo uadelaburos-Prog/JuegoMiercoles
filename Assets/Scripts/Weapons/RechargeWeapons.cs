@@ -4,7 +4,7 @@ using UnityEngine;
 public class RechargeWeapons : MonoBehaviour
 {
     [SerializeField] private float reloadTime = 1.5f;
-    [SerializeField] private KeyCode reloadKey = KeyCode.R;
+    [SerializeField] private KeyCode reloadKey = KeyCode.Q;
 
     private WeaponHolder holder;
 
