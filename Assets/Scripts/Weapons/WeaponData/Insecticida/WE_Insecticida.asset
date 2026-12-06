@@ -10,16 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7dbec9d5034f58344976cc33b1c0287f, type: 3}
-  m_Name: Lanzallamas
+  m_Name: WE_Insecticida
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  displayName: Lanzallamas
-  damageType: 4
+  displayName: Insecticida
+  damageType: 0
   damage: 4
   speed: 3
   range: 2.5
   cooldown: 2
   maxAmmo: 6
-  recoil: 0.5
-  fireBehaviour: {fileID: 11400000, guid: 9d3e52a60583c0c46a64c0076aeeae9e, type: 2}
+  recoil: 0
+  fireBehaviour: {fileID: 11400000, guid: c224b1b4e81137a4192099cd96e77359, type: 2}
   projectilePrefab: {fileID: 6849758795805949577, guid: 81ee13d4ff50c7f45a3738d6633633fb, type: 3}
-  color: {r: 1, g: 0, b: 0, a: 1}
+  sprite: {fileID: -5364692923512088341, guid: 11fd6756c079d074abb0d753fa40d325, type: 3}
+  color: {r: 0, g: 1, b: 0.18643212, a: 1}

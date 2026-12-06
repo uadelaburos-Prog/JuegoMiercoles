@@ -6,9 +6,10 @@ public class WeaponHolder : MonoBehaviour
     [SerializeField] private List<WeaponData> loadout = new List<WeaponData>();
     [SerializeField] private Transform firePoint;
     [SerializeField] private PlayerAmmoHUD ammoHUD;
+    [SerializeField] private SpriteRenderer weaponRenderer;
 
-    private int[] ammo;
-    private float[] nextFireTime;
+    private List<int> ammo;
+    private List<float> nextFireTime;
     private int current;
     private Camera cam;
     private PlayerController movement;
@@ -30,7 +31,7 @@ public class WeaponHolder : MonoBehaviour
     {
         get
         {
-            for (int i = 0; i < ammo.Length; i++) if (ammo[i] > 0) return true;
+            for (int i = 0; i < ammo.Count; i++) if (ammo[i] > 0) return true;
             return false;
         }
     }
@@ -41,9 +42,30 @@ public class WeaponHolder : MonoBehaviour
         movement = GetComponent<PlayerController>();
         if (firePoint == null) firePoint = transform;
 
-        ammo = new int[loadout.Count];
-        nextFireTime = new float[loadout.Count];
-        for (int i = 0; i < loadout.Count; i++) ammo[i] = loadout[i].maxAmmo;
+        ammo = new List<int>();
+        nextFireTime = new List<float>();
+        for (int i = 0; i < loadout.Count; i++)
+        {
+            ammo.Add(loadout[i].maxAmmo);
+            nextFireTime.Add(0f);
+        }
+    }
+
+    public bool HasWeapon(WeaponData data)
+    {
+        return data != null && loadout.Contains(data);
+    }
+
+    public bool AddWeapon(WeaponData data)
+    {
+        if (data == null || loadout.Contains(data)) return false;
+
+        loadout.Add(data);
+        ammo.Add(data.maxAmmo);
+        nextFireTime.Add(0f);
+        current = loadout.Count - 1;
+        RefreshHUD();
+        return true;
     }
 
     private void Start()
@@ -98,7 +120,15 @@ public class WeaponHolder : MonoBehaviour
 
     private void RefreshHUD()
     {
-        if (ammoHUD == null || loadout.Count == 0) return;
+        if (loadout.Count == 0) return;
+
+        if (weaponRenderer != null)
+        {
+            weaponRenderer.sprite = loadout[current].sprite;
+            weaponRenderer.color = loadout[current].color;
+        }
+
+        if (ammoHUD == null) return;
         ammoHUD.UpdateAmmo(ammo[current], loadout[current].maxAmmo);
     }
 }

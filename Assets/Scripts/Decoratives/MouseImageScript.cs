@@ -2,25 +2,33 @@ using UnityEngine;
 
 public class MouseImageScript : MonoBehaviour
 {
-    public Texture2D customCursor;
-    public Vector2 hotspot;
+    [SerializeField] private float escala = 1f;
+    [SerializeField] private bool ocultarCursorDelSistema = true;
+
+    private Camera cam;
 
     private void Awake()
     {
-        Cursor.SetCursor(customCursor,hotspot, CursorMode.ForceSoftware);
+        cam = Camera.main;
+        transform.localScale = Vector3.one * escala;
+        if (ocultarCursorDelSistema) Cursor.visible = false;
+    }
+
+    private void OnDisable()
+    {
+        Cursor.visible = true;
     }
 
     private void Update()
     {
         Vector3 mousePos = Input.mousePosition;
 
-        mousePos.z = Camera.main.nearClipPlane;
+        mousePos.z = cam.nearClipPlane;
 
-        Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
+        Vector3 worldPos = cam.ScreenToWorldPoint(mousePos);
 
-        worldPos.z = 0;
+        worldPos.z = 0f;
 
         transform.position = worldPos;
     }
 }
-

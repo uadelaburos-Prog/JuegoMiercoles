@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 829996238125819820}
   - component: {fileID: 1177714583328227394}
   - component: {fileID: 6111437349531576786}
+  - component: {fileID: -1183219660743903701}
   m_Layer: 0
   m_Name: Rocoso
   m_TagString: Enemy
@@ -182,6 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56fd62dbbd1c64145b13f567303977aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  isMovementLocked: 0
   id: Rocoso
   pattern: 1
   detection: 2
@@ -254,3 +256,21 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &-1183219660743903701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569640464515334927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2e7d4f4fc3ca3b4b9576de9159c1695, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
+  ancho: 1
+  alto: 0.12
+  offset: {x: 0, y: 0.75, z: 0}
+  colorFondo: {r: 0, g: 0, b: 0, a: 0.7}
+  colorVida: {r: 1, g: 0, b: 0.02300644, a: 1}
+  sortingOrder: 10

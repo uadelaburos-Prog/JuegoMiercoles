@@ -10,16 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7dbec9d5034f58344976cc33b1c0287f, type: 3}
-  m_Name: Pistola
+  m_Name: WE_Lanzallamas
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  displayName: Pistola
-  damageType: 2
+  displayName: Lanzallamas
+  damageType: 4
   damage: 4
-  speed: 8
-  range: 15
+  speed: 3
+  range: 2.5
   cooldown: 2
   maxAmmo: 6
-  recoil: 1
-  fireBehaviour: {fileID: 11400000, guid: 1352f0858cf9b664eabefe3427b0778b, type: 2}
-  projectilePrefab: {fileID: 813227615125574067, guid: 482392953ad22d84b95d8b841647b227, type: 3}
-  color: {r: 0.6226415, g: 0.6226415, b: 0.6226415, a: 1}
+  recoil: 0.5
+  fireBehaviour: {fileID: 11400000, guid: 9d3e52a60583c0c46a64c0076aeeae9e, type: 2}
+  projectilePrefab: {fileID: 6849758795805949577, guid: 81ee13d4ff50c7f45a3738d6633633fb, type: 3}
+  sprite: {fileID: 852771544053717653, guid: 283c0bda40d80454896d22e55eca1860, type: 3}
+  color: {r: 1, g: 0, b: 0, a: 1}

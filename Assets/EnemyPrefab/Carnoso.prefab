@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 4061196218005403559}
   - component: {fileID: 2208289803090299720}
   - component: {fileID: 6986560488261799433}
+  - component: {fileID: -32021662256341111}
   m_Layer: 0
   m_Name: Carnoso
   m_TagString: Enemy
@@ -182,6 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56fd62dbbd1c64145b13f567303977aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  isMovementLocked: 0
   id: Carnoso
   pattern: 2
   detection: 1
@@ -257,3 +259,21 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
+--- !u!114 &-32021662256341111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2752062611408037139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2e7d4f4fc3ca3b4b9576de9159c1695, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
+  ancho: 1
+  alto: 0.12
+  offset: {x: 0, y: 2, z: 0}
+  colorFondo: {r: 0, g: 0, b: 0, a: 0.7}
+  colorVida: {r: 1, g: 0, b: 0.02300644, a: 1}
+  sortingOrder: 10

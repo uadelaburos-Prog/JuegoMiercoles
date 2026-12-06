@@ -8,6 +8,7 @@ public class PlayerHealth : MonoBehaviour
     public event Action Died;
 
     [HideInInspector] public bool isInvulnerable = false;
+    [SerializeField] private GameObject deathEffect;
     private bool isDead = false;
 
     public bool IsDead => isDead;
@@ -49,6 +50,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (isDead) return;
         isDead = true;
+        if (deathEffect != null) Instantiate(deathEffect, transform.position, Quaternion.identity);
         Died?.Invoke();
     }
 }

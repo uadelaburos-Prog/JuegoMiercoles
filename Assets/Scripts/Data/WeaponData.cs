@@ -22,5 +22,8 @@ public class WeaponData : ScriptableObject
     [Header("Comportamiento de disparo")]
     public FireBehaviour fireBehaviour;
     public GameObject projectilePrefab;
+
+    [Header("Visual")]
+    public Sprite sprite;
     public Color color = Color.white;
 }

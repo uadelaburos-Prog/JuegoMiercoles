@@ -10,16 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7dbec9d5034f58344976cc33b1c0287f, type: 3}
-  m_Name: Insecticida
+  m_Name: WE_Pistola
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  displayName: Insecticida
-  damageType: 0
+  displayName: Pistola
+  damageType: 2
   damage: 4
-  speed: 3
-  range: 2.5
+  speed: 8
+  range: 15
   cooldown: 2
   maxAmmo: 6
-  recoil: 0
-  fireBehaviour: {fileID: 11400000, guid: c224b1b4e81137a4192099cd96e77359, type: 2}
-  projectilePrefab: {fileID: 6849758795805949577, guid: 81ee13d4ff50c7f45a3738d6633633fb, type: 3}
-  color: {r: 0, g: 1, b: 0.19758415, a: 1}
+  recoil: 1
+  fireBehaviour: {fileID: 11400000, guid: 1352f0858cf9b664eabefe3427b0778b, type: 2}
+  projectilePrefab: {fileID: 813227615125574067, guid: 482392953ad22d84b95d8b841647b227, type: 3}
+  sprite: {fileID: -8781582721970812450, guid: 61db6c984cafb994cbc700ad548c70b2, type: 3}
+  color: {r: 0.41509432, g: 0.41509432, b: 0.41509432, a: 1}
