@@ -17,6 +17,9 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         cam = Camera.main;
         playerDash = GetComponent<PlayerDash>();
+
+        DontDestroyOnLoad(gameObject);
+        DontDestroyOnLoad(cam);
     }
 
     private void Update()
@@ -28,6 +31,9 @@ public class PlayerController : MonoBehaviour
         Vector2 aim = (Vector2)mouse - (Vector2)transform.position;
         float angle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+        rb.MovePosition(rb.position + input * moveSpeed * Time.deltaTime + pendingNudge);
+        pendingNudge = Vector2.zero;
     }
 
     private void FixedUpdate()
@@ -41,10 +47,8 @@ public class PlayerController : MonoBehaviour
 
         if (Time.timeScale == 0f) return;
 
-        input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
-
-        rb.MovePosition(rb.position + input * moveSpeed * Time.fixedDeltaTime + pendingNudge);
-        pendingNudge = Vector2.zero;
+        input = new Vector3(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"), 0);
+        input.Normalize();
     }
 
     // Retroceso de las armas

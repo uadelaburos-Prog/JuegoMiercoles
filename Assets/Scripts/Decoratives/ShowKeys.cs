@@ -7,7 +7,7 @@ public class ShowKeys : MonoBehaviour
 
     private void Start()
     {
-        isActive = true;
+        isActive = false;
     }
 
     private void Update()

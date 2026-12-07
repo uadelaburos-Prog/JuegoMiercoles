@@ -1,4 +1,5 @@
 
+using System.Net;
 using TMPro;
 using UnityEngine;
 
@@ -20,9 +21,12 @@ public class LevelHUD : MonoBehaviour
         if (enemiesText != null)
             enemiesText.text = $"Enemigos: {EnemyHealth.Alive.Count}";
 
-        WeaponData weapon = weapons.GetData(weapons.CurrentIndex);
-        weaponNameText.text = $"[{weapons.CurrentIndex + 1}] {weapon.displayName}";
-        weaponNameText.color = weapon.color;
+        WeaponData weapon = weapons?.GetData(weapons.CurrentIndex);
+        weaponNameText.text = $"[{weapons?.CurrentIndex + 1}] {weapon?.displayName}";
+        if(weapon != null)
+        {
+            weaponNameText.color = weapon.color;
+        }
 
         if (weapons.CurrentIndex != indiceAnterior)
         {

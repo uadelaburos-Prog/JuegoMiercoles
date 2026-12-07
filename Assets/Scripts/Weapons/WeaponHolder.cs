@@ -16,8 +16,14 @@ public class WeaponHolder : MonoBehaviour
 
     public int Count => loadout.Count;
     public int CurrentIndex => current;
-    public WeaponData GetData(int i) { return loadout[i]; }
-    public int GetAmmo(int i) { return ammo[i]; }
+    public WeaponData GetData(int i) 
+    {
+        return (i >= 0 && i < loadout.Count) ? loadout[i] : null; 
+    }
+    public int GetAmmo(int i) 
+    { 
+        return (i >= 0 && i < ammo.Count) ? ammo[i] : 0; 
+    }
 
     public bool IsReloading { get; set; }
 
@@ -46,7 +52,7 @@ public class WeaponHolder : MonoBehaviour
         nextFireTime = new List<float>();
         for (int i = 0; i < loadout.Count; i++)
         {
-            ammo.Add(loadout[i].maxAmmo);
+            ammo?.Add(loadout[i].maxAmmo);
             nextFireTime.Add(0f);
         }
     }
@@ -58,12 +64,21 @@ public class WeaponHolder : MonoBehaviour
 
     public bool AddWeapon(WeaponData data)
     {
-        if (data == null || loadout.Contains(data)) return false;
+        if (data == null) return false;
+        int index = loadout.IndexOf(data);
+
+        if (index >= 0)
+        {
+            if (ammo[index] >= data.maxAmmo) return false;
+            Refill(index);
+            return true;
+        }
 
         loadout.Add(data);
         ammo.Add(data.maxAmmo);
         nextFireTime.Add(0f);
         current = loadout.Count - 1;
+        IsReloading = false;
         RefreshHUD();
         return true;
     }
@@ -120,7 +135,12 @@ public class WeaponHolder : MonoBehaviour
 
     private void RefreshHUD()
     {
-        if (loadout.Count == 0) return;
+        if (loadout.Count == 0)
+        {
+            if (weaponRenderer != null) weaponRenderer.sprite = null;
+            if (ammoHUD != null) ammoHUD.UpdateAmmo(0, 0);
+            return;
+        }
 
         if (weaponRenderer != null)
         {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,6 +8,8 @@ public enum LevelState { Playing, Won, Lost }
 
 public class LevelManager : MonoBehaviour
 {
+    [Tooltip("Uso de Singleton para facilitar el uso de NextSceneName para otros scripts")]
+    private static LevelManager instance;
     [SerializeField] private PlayerHealth player;
     [SerializeField] private WeaponHolder weapons;
     [Tooltip("Menor a 0: muestra el panel de derrota. Mayor o igual a 0: reintenta solo tras esos segundos.")]
@@ -23,7 +26,26 @@ public class LevelManager : MonoBehaviour
     public bool HasNextLevel => !string.IsNullOrEmpty(nextSceneName);
     public event Action<LevelState> StateChanged;
 
-    private void Awake() { Time.timeScale = 1f; }
+    public static LevelManager Instance => instance;
+    public string NextSceneName => nextSceneName;
+
+    private void Awake() 
+    { 
+        Time.timeScale = 1f;
+        Application.targetFrameRate = 60;
+
+        if(instance == null)
+        {
+            instance = this;
+        }
+        else if(instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        DontDestroyOnLoad(gameObject);
+    }
 
     private void OnEnable()
     {
@@ -40,12 +62,12 @@ public class LevelManager : MonoBehaviour
     private void Update()
     {
         // Reinicio rapido en cualquier momento (GDD 4.2)
-        if (Input.GetKeyDown(KeyCode.R)) Retry();
+        //if (Input.GetKeyDown(KeyCode.R)) Retry();
 
         if (State != LevelState.Playing) return;
 
         // Derrota por quedarse sin recursos: sin municion, nada en vuelo y enemigos vivos
-        bool noAmmoLeft = weapons != null && !weapons.HasAnyAmmo
+        bool noAmmoLeft = weapons != null && weapons.Count > 0 && !weapons.HasAnyAmmo
                           && Projectile.ActiveCount == 0 && DamageCloud.ActiveCount == 0;
         if (noAmmoLeft && EnemyHealth.Alive.Count > 0) Lose("Sin municion");
     }

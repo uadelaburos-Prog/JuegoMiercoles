@@ -15,7 +15,7 @@ public class RechargeWeapons : MonoBehaviour
 
     private void Update()
     {
-        if(Time.timeScale == 0f || holder.IsReloading) return;
+        if(Time.timeScale == 0f || holder.IsReloading || holder.Count == 0) return;
 
         int i = holder.CurrentIndex;
         bool full = holder.GetAmmo(i) >= holder.GetData(i).maxAmmo;

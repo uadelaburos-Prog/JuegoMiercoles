@@ -3,10 +3,6 @@ using UnityEngine.SceneManagement;
 
 public class ElevatorExit : MonoBehaviour
 {
-    [Header("Siguiente Nivel")]
-    [Tooltip("Deja vacío para cargar la siguiente escena en Build Settings")]
-    [SerializeField] private string nextSceneName;
-
     [Header("Visual")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Color lockedColor = Color.red;
@@ -38,9 +34,9 @@ public class ElevatorExit : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
-            if (!string.IsNullOrEmpty(nextSceneName))
+            if (!string.IsNullOrEmpty(LevelManager.Instance.NextSceneName))
             {
-                SceneManager.LoadScene(nextSceneName);
+                SceneManager.LoadScene(LevelManager.Instance.NextSceneName);
             }
             else
             {
